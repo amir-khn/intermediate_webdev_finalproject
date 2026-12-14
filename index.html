@@ -1,91 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Character Encoding -->
-    <meta charset="UTF-8">
-
-    <!-- Responsive Design -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO Title -->
-    <title>Interest Rate Calculator | Loan Payment Calculator</title>
-
-    <!-- SEO Meta Description -->
-    <meta name="description" content="Calculate your monthly loan payments and total interest with this easy-to-use Interest Rate Calculator.">
-
-    <!-- SEO Keywords -->
-    <meta name="keywords" content="Interest Rate Calculator, Loan Calculator, Monthly Payment, Interest Calculation">
-
-    <!-- Author -->
-    <meta name="author" content="Amir Khan">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-
-    <!-- CSS Stylesheet -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- JavaScript File -->
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interest Rate Calculator</title>
+  <meta name="description" content="Calculate simple interest and total balance easily with our online Interest Rate Calculator.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%232563eb'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='36' fill='white'>%</text></svg>">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <main class="container">
+    <h1>Interest Rate Calculator</h1>
+    <p class="subtitle">Enter your principal amount, annual interest rate, and time in years to calculate interest.</p>
 
-    <header>
-        <h1>Interest Rate Calculator</h1>
-        <p>Calculate your monthly loan payments and interest easily.</p>
-    </header>
+    <form id="interest-form">
+      <div class="form-group">
+        <label for="principal">Principal Amount ($)</label>
+        <input type="number" id="principal" name="principal" step="0.01" min="0" placeholder="e.g. 1000" required>
+      </div>
 
-    <main>
-        <section class="calculator">
+      <div class="form-group">
+        <label for="rate">Annual Interest Rate (%)</label>
+        <input type="number" id="rate" name="rate" step="0.01" min="0" placeholder="e.g. 5" required>
+      </div>
 
-            <h2>Calculate Your Loan</h2>
+      <div class="form-group">
+        <label for="time">Time (Years)</label>
+        <input type="number" id="time" name="time" step="0.1" min="0" placeholder="e.g. 2" required>
+      </div>
 
-            <form id="calculatorForm">
+      <button type="submit" id="calculate-btn">Calculate Interest</button>
+    </form>
 
-                <label for="principal">Loan Amount ($)</label>
-                <input
-                    type="number"
-                    id="principal"
-                    placeholder="Enter loan amount"
-                    min="0.01"
-                    step="any"
-                    required
-                >
+    <section id="result" class="result-box" aria-live="polite">
+      <p><strong>Interest Earned:</strong> <span id="interest-output">$0.00</span></p>
+      <p><strong>Total Amount:</strong> <span id="total-output">$0.00</span></p>
+    </section>
+  </main>
 
-                <label for="rate">Annual Interest Rate (%)</label>
-                <input
-                    type="number"
-                    id="rate"
-                    placeholder="Enter interest rate"
-                    min="0"
-                    step="any"
-                    required
-                >
-
-                <label for="years">Loan Duration (Years)</label>
-                <input
-                    type="number"
-                    id="years"
-                    placeholder="Enter years"
-                    min="0.01"
-                    step="any"
-                    required
-                >
-
-                <button type="submit">Calculate</button>
-
-            </form>
-
-            <div id="result" aria-live="polite"></div>
-
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Interest Rate Calculator. All rights reserved.</p>
-    </footer>
-
+  <script src="script.js"></script>
 </body>
 </html>
